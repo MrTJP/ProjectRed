@@ -164,7 +164,7 @@ public class ExplorationWorldFeatures {
     private static void registerOreConfiguration(BootstrapContext<ConfiguredFeature<?, ?>> context, ResourceKey<ConfiguredFeature<?, ?>> key, Supplier<Block> standard,  Supplier<Block> deepslate, int veinSize) {
         context.register(key, new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(ImmutableList.of(
                 OreConfiguration.target(new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES), standard.get().defaultBlockState()),
-                OreConfiguration.target(new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES), deepslate.get().defaultBlockState())), veinSize)));
+                OreConfiguration.target(new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES), deepslate.get().defaultBlockState())), veinSize)));
     }
 
     // Registers a placement for the given feature. This controls how many of said features spawn and where
