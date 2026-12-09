@@ -45,6 +45,6 @@ Redstone. The way it was meant to be.
 [[dependencies.projectred_core]]
     modId="computercraft"
     type="optional"
-    versionRange="[${cct_version},)"
+    versionRange="[${cct_min_version},)"
     ordering="AFTER"
     side="BOTH"
