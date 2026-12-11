@@ -147,12 +147,12 @@ public abstract class RedstoneGatePart extends GatePart implements FaceRedstoneP
         int ar = toAbsolute(r);
 
         FaceLookup lookup = null;
-        if (maskConnectsCorner(ar)) {
-            lookup = FaceLookup.lookupCorner(level(), pos(), getSide(), ar);
+        if (maskConnectsInside(ar)) {
+            lookup = FaceLookup.lookupInsideFace(level(), pos(), getSide(), ar);
         } else if (maskConnectsStraight(ar)) {
             lookup = FaceLookup.lookupStraight(level(), pos(), getSide(), ar);
-        } else if (maskConnectsInside(ar)) {
-            lookup = FaceLookup.lookupInsideFace(level(), pos(), getSide(), ar);
+        } else if (maskConnectsCorner(ar)) {
+            lookup = FaceLookup.lookupCorner(level(), pos(), getSide(), ar);
         }
 
         if (lookup != null) {
