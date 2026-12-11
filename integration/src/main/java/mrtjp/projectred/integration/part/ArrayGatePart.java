@@ -116,10 +116,11 @@ public abstract class ArrayGatePart extends RedstoneGatePart implements IRedwire
         }
 
         RedstonePropagator.setDustProvidesPower(false);
-        RedstonePropagator.setRedwiresProvidePower(false);
+                RedstonePropagator.setRedwiresProvidePower(false);
 
-        int signal = 0;
-        for (int r = 0; r < 4; r++) {
+                int signal = 0;
+                        try {
+                        for (int r = 0; r < 4; r++) {
             if ((propagationMask & 1 << r) == 0) { continue; }
             int s;
 
@@ -146,9 +147,12 @@ public abstract class ArrayGatePart extends RedstoneGatePart implements IRedwire
             signal = Math.max(s, signal);
         }
 
-        RedstonePropagator.setDustProvidesPower(true);
-        RedstonePropagator.setRedwiresProvidePower(true);
-        return signal;
+        } finally {
+                RedstonePropagator.setDustProvidesPower(true);
+                RedstonePropagator.setRedwiresProvidePower(true);
+                }
+
+                return signal;
     }
 
     @Override

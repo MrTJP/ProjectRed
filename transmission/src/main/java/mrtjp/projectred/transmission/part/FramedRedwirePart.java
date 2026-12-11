@@ -112,11 +112,13 @@ public abstract class FramedRedwirePart extends BaseCenterWirePart implements IR
     @Override
     public boolean discoverStraightOverride(int s) {
         boolean prevCanConnectRW = RedstonePropagator.canConnectRedwires();
-        RedstonePropagator.setCanConnectRedwires(false);
-        boolean discovered = (RedstoneInteractions.otherConnectionMask(level(), pos(), s, false) &
-                RedstoneInteractions.connectionMask(this, s)) != 0;
-        RedstonePropagator.setCanConnectRedwires(prevCanConnectRW);
-        return discovered;
+                RedstonePropagator.setCanConnectRedwires(false);
+                try {
+                    return (RedstoneInteractions.otherConnectionMask(level(), pos(), s, false) &
+                            RedstoneInteractions.connectionMask(this, s)) != 0;
+                } finally {
+                    RedstonePropagator.setCanConnectRedwires(prevCanConnectRW);
+                }
     }
 
     @Override
@@ -148,9 +150,10 @@ public abstract class FramedRedwirePart extends BaseCenterWirePart implements IR
     @Override
     public int calculateSignal() {
         RedstonePropagator.setDustProvidesPower(false);
-        RedstonePropagator.setRedwiresProvidePower(false);
+                RedstonePropagator.setRedwiresProvidePower(false);
 
-        int signal = 0;
+                try {
+                int signal = 0;
         for (int s = 0; s < 6; s++) {
             int sig = 0;
             if (maskConnectsIn(s)) {
@@ -168,9 +171,12 @@ public abstract class FramedRedwirePart extends BaseCenterWirePart implements IR
             signal = Math.max(sig, signal);
         }
 
-        RedstonePropagator.setDustProvidesPower(true);
-        RedstonePropagator.setRedwiresProvidePower(true);
-        return signal;
+        } finally {
+                RedstonePropagator.setDustProvidesPower(true);
+                RedstonePropagator.setRedwiresProvidePower(true);
+                }
+
+                return signal;
     }
 
     @Override
