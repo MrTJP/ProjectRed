@@ -18,10 +18,16 @@ public class IlluminationMicroMaterials {
     public void onRegisterMicroMaterials(RegisterEvent event) {
         event.register(MicroMaterialRegistry.microMaterials().key(), r -> {
             for (int color = 0; color < 16; color++) {
-                int colorFinal = color;
-                IllumarLampMicroMaterial material = new IllumarLampMicroMaterial(() -> BlockLightType.ILLUMAR_LAMP.getBlock(colorFinal, true));
-                r.register(BlockMicroMaterial.makeMaterialKey(material.state), material);
-            }
+                            int colorFinal = color;
+                            // Register both variants. Microblock placement uses the block's default
+                            // state, and the non-inverted lamp is unlit by default, so it needs its
+                            // own material to emit light as a microblock.
+                            for (boolean inverted : new boolean[]{false, true}) {
+                                IllumarLampMicroMaterial material = new IllumarLampMicroMaterial(
+                                        () -> BlockLightType.ILLUMAR_LAMP.getBlock(colorFinal, inverted));
+                                r.register(BlockMicroMaterial.makeMaterialKey(material.state), material);
+                            }
+                        }
         });
     }
 }
