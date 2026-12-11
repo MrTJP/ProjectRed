@@ -18,7 +18,7 @@ public class CenterWirePartRenderer implements PartRenderer<BaseCenterWirePart> 
     @Override
     public void renderStatic(BaseCenterWirePart part, @Nullable RenderType layer, CCRenderState ccrs) {
         if (layer == null || (layer == RenderType.cutout() && part.useStaticRenderer())) {
-            ccrs.brightness = 0;
+            ccrs.setBrightness(part.level(), part.pos());
             FramedWireModelRenderer.render(ccrs, part);
         }
     }
