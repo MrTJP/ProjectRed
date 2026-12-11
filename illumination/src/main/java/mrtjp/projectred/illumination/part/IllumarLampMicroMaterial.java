@@ -73,11 +73,13 @@ public class IllumarLampMicroMaterial extends BlockMicroMaterial {
         }));
     }
 
-    //TODO dynamic light emission
-    @Override
-    public int getLightEmission() {
-        return super.getLightEmission();
-    }
+    // Microblock lamps are static light fixtures: they can't be powered or have
+        // their LIT state changed as a microblock, so always emit full light. This
+        // also covers the non-inverted variant, whose default state is unlit.
+        @Override
+        public int getLightEmission() {
+            return 15;
+        }
 
 //    public int calculateLightLevel(TileMultipart tile) {
 //        // Calculate how much of the 1x1x1 volume is occupied by a lamp microblock (0 -> 1)
