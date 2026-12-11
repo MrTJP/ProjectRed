@@ -32,6 +32,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -199,6 +200,17 @@ public abstract class BaseCenterWirePart extends BaseWirePart implements IConnec
         super.onAdded();
         if (!level().isClientSide) {
             updateInsideAndOutside();
+        }
+    }
+
+    @Override
+    public void onChunkLoad(LevelChunk chunk) {
+        super.onChunkLoad(chunk);
+        if (!level().isClientSide) {
+            // External links can be missing after a world reload when this chunk
+            // loads before its neighbour; recalculate them so the connection is
+            // restored. Neighbour chunks that load later reconnect mutually.
+            updateOutside();
         }
     }
 
