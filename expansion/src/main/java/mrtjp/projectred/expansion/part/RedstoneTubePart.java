@@ -209,11 +209,13 @@ public class RedstoneTubePart extends BaseTubePart implements IRedstonePropagati
         if (!hasRedstone) return false;
 
         boolean prevCanConnectRW = RedstonePropagator.canConnectRedwires();
-        RedstonePropagator.setCanConnectRedwires(false);
-        boolean discovered = (RedstoneInteractions.otherConnectionMask(level(), pos(), s, false) &
-                RedstoneInteractions.connectionMask(this, s)) != 0;
-        RedstonePropagator.setCanConnectRedwires(prevCanConnectRW);
-        return discovered;
+                RedstonePropagator.setCanConnectRedwires(false);
+                try {
+                    return (RedstoneInteractions.otherConnectionMask(level(), pos(), s, false) &
+                            RedstoneInteractions.connectionMask(this, s)) != 0;
+                } finally {
+                    RedstonePropagator.setCanConnectRedwires(prevCanConnectRW);
+                }
     }
 
     @Override
