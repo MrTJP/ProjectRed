@@ -18,6 +18,7 @@ import mrtjp.projectred.transmission.WireType;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.chunk.LevelChunk;
 
 import static mrtjp.projectred.core.RedstonePropagator.FORCE;
 import static mrtjp.projectred.core.RedstonePropagator.RISING;
@@ -78,6 +79,21 @@ public abstract class RedwirePart extends BaseFaceWirePart implements IRedstoneP
 
     protected int redstoneSignalLevel() {
         return RedstonePropagator.canRedwiresProvidePower() ? ((signal & 0xFF) + 16) / 17 : 0;
+    }
+
+    @Override
+    public void onChunkLoad(LevelChunk chunk) {
+        super.onChunkLoad(chunk);
+        if (!level().isClientSide) {
+            scheduleTick(1);
+        }
+    }
+
+    @Override
+    public void scheduledTick() {
+        if (!level().isClientSide) {
+            RedstonePropagator.propagateTo(this, FORCE);
+        }
     }
 
     //region IFaceRedstonePart overrides

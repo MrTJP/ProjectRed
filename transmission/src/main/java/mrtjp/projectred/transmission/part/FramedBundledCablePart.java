@@ -12,6 +12,7 @@ import mrtjp.projectred.transmission.WireType;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.chunk.LevelChunk;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
@@ -72,6 +73,21 @@ public class FramedBundledCablePart extends BaseCenterWirePart implements IBundl
     }
     //endregion
 
+    @Override
+    public void onChunkLoad(LevelChunk chunk) {
+        super.onChunkLoad(chunk);
+        if (!level().isClientSide) {
+            scheduleTick(1);
+        }
+    }
+
+    @Override
+    public void scheduledTick() {
+        if (!level().isClientSide) {
+            RedstonePropagator.propagateTo(this, FORCE);
+        }
+    }
+
     //region IConnectableCenterPart overrides
     @Override
     public void maskChangeEvent(boolean internalChange, boolean externalChange) {
@@ -114,7 +130,6 @@ public class FramedBundledCablePart extends BaseCenterWirePart implements IBundl
     }
     //endregion
 
-    //region IBundledEmitter and IBundledCablePart overrides
     @Override
     public @Nullable byte[] getBundledSignal(int dir) {
         return maskConnects(dir) ? signal : null;
