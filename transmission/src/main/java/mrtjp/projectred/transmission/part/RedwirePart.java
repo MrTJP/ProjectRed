@@ -85,6 +85,13 @@ public abstract class RedwirePart extends BaseFaceWirePart implements IRedstoneP
     public void onChunkLoad(LevelChunk chunk) {
         super.onChunkLoad(chunk);
         if (!level().isClientSide) {
+            scheduleTick(1);
+        }
+    }
+
+    @Override
+    public void scheduledTick() {
+        if (!level().isClientSide) {
             RedstonePropagator.propagateTo(this, FORCE);
         }
     }
