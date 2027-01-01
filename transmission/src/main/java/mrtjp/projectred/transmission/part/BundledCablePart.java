@@ -14,6 +14,7 @@ import mrtjp.projectred.transmission.WireType;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.chunk.LevelChunk;
 
 import javax.annotation.Nullable;
 import java.util.Arrays;
@@ -73,6 +74,21 @@ public class BundledCablePart extends BaseFaceWirePart implements IBundledCableP
         setSignal(tag.getByteArray("signal"));
     }
     //endregion
+
+    @Override
+    public void onChunkLoad(LevelChunk chunk) {
+        super.onChunkLoad(chunk);
+        if (!level().isClientSide) {
+            scheduleTick(1);
+        }
+    }
+
+    @Override
+    public void scheduledTick() {
+        if (!level().isClientSide) {
+            RedstonePropagator.propagateTo(this, FORCE);
+        }
+    }
 
     //region IConnectableFacePart overrides
     @Override
